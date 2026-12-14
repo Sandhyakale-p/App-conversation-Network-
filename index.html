@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetGuard | Network Security Dashboard</title>
+<style>
+:root{--bg:#0b1220;--panel:#152235;--line:#293b52;--text:#e8eef7;--muted:#91a2b8;--cyan:#39c5f5;--red:#ff6b75;--green:#45d6a1;--amber:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,Arial,sans-serif}
+header{padding:18px max(18px,calc((100% - 1120px)/2));background:#101c2c;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:21px;margin:0}h2{font-size:22px;margin:0 0 4px}h3{font-size:14px;margin:0}.muted{color:var(--muted)}
+button,a{background:#1b3047;color:var(--text);border:1px solid #38516d;padding:9px 12px;border-radius:8px;text-decoration:none;cursor:pointer}
+button:hover,a:hover{border-color:var(--cyan)}main{max-width:1120px;margin:auto;padding:22px 18px 40px}
+.notice{padding:12px;border:1px solid #66502b;background:#302719;color:#ffdda2;border-radius:9px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat small{color:var(--muted)}.num{font-size:28px;font-weight:750;margin:5px 0}
+.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:14px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.panel-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.tag{font-size:10px;color:var(--cyan);border:1px solid #24516b;border-radius:20px;padding:3px 8px}
+#chart{width:100%;height:150px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted)}
+.scroll{overflow:auto}.high{color:var(--red);font-weight:bold}.medium{color:var(--amber);font-weight:bold}
+.rule{padding:10px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.rule span{display:block;color:var(--muted);font-size:12px}
+input{padding:9px;background:#0c1725;color:white;border:1px solid #38516d;border-radius:7px;margin-bottom:10px;width:min(100%,280px)}
+footer{max-width:1120px;margin:auto;padding:0 18px 28px;color:var(--muted);font-size:11px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.layout,.two{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div><h1>🛡 NetGuard</h1><div class="muted">NETWORK MONITORING &amp; INTRUSION DETECTION</div></div>
+<div><span style="color:var(--green);margin-right:10px">● DEMO MODE</span><button id="attack">Simulate attack</button> <a href="#" id="export">Export alerts</a></div></header>
+<main>
+<h2>Security dashboard</h2><div class="muted">Network activity overview and suspicious-event monitoring</div>
+<div class="notice"><b>Demo only:</b> This GitHub Pages website uses simulated traffic. It does not capture real network packets or monitor your computer. Live monitoring requires the full Python/Flask application.</div>
+<div class="stats">
+<div class="card stat"><small>Packets logged</small><div class="num" id="packets">469</div><small>Simulated packet events</small></div>
+<div class="card stat"><small>Alerts detected</small><div class="num" id="alertCount">2</div><small>Detection rule matches</small></div>
+<div class="card stat"><small>High severity</small><div class="num" id="highCount">2</div><small>Requires investigation</small></div>
+<div class="card stat"><small>System status</small><div class="num" style="color:var(--green);font-size:22px">Active</div><small>Demo dashboard running</small></div>
+</div>
+<div class="layout">
+<section class="panel"><div class="panel-head"><h3>Packets per second</h3><span class="tag">LAST 60 SECONDS</span></div><svg id="chart" viewBox="0 0 600 150" preserveAspectRatio="none" aria-label="Simulated packet chart"></svg><small class="muted" id="peak"></small></section>
+<section class="panel"><div class="panel-head"><h3>Detection rules</h3><span class="tag">ACTIVE RULES</span></div>
+<div class="rule"><b>Port scan</b><span>15 or more different TCP ports from one source to one host within 10 seconds.</span></div>
+<div class="rule"><b>Brute force</b><span>8 or more new connections to FTP, SSH, Telnet or RDP within 60 seconds.</span></div>
+<div class="rule"><b>Watchlisted IP</b><span>Any packet from an address added to the watchlist.</span></div></section>
+</div>
+<div class="two">
+<section class="panel"><h3>Protocols</h3><table><tbody><tr><th>Protocol</th><th>Packets</th></tr><tr><td>TCP</td><td>363</td></tr><tr><td>UDP</td><td>84</td></tr><tr><td>ICMP</td><td>22</td></tr></tbody></table></section>
+<section class="panel"><h3>Top source addresses</h3><table><tbody><tr><th>Source IP</th><th>Packets</th></tr><tr><td>203.0.113.50</td><td>30</td></tr><tr><td>192.168.1.36</td><td>30</td></tr><tr><td>192.168.1.40</td><td>29</td></tr><tr><td>192.168.1.28</td><td>26</td></tr><tr><td>192.168.1.34</td><td>24</td></tr></tbody></table></section>
+</div>
+<section class="panel" style="margin-bottom:14px"><div class="panel-head"><h3>Security alerts</h3><span class="tag">LATEST EVENTS</span></div><div class="scroll"><table><thead><tr><th>Time</th><th>Severity</th><th>Type</th><th>Source</th><th>Target</th><th>Details</th></tr></thead><tbody id="alerts"></tbody></table></div></section>
+<section class="panel"><h3>Traffic log</h3><p><input id="filter" placeholder="Filter by exact IP address"></p><div class="scroll"><table><thead><tr><th>Time</th><th>Source</th><th>Destination</th><th>Protocol</th><th>Port</th><th>Bytes</th></tr></thead><tbody id="traffic"></tbody></table></div></section>
+</main><footer>NetGuard academic project demo · Python · Flask · Scapy · SQLite</footer>
+<script>
+const $=id=>document.getElementById(id),clock=()=>new Date().toLocaleTimeString();
+let packets=469, alerts=[
+{time:"3:24:14 PM",severity:"high",type:"Brute force",src:"198.51.100.23",dst:"192.168.1.10",detail:"8 SSH connection attempts within 60s"},
+{time:"3:23:27 PM",severity:"high",type:"Port scan",src:"203.0.113.50",dst:"192.168.1.10",detail:"15 different ports probed within 10s"}],
+traffic=[["3:24:20 PM","192.168.1.37","192.168.1.10","UDP","443","381"],["3:24:20 PM","192.168.1.28","192.168.1.10","TCP","80","272"],["3:24:20 PM","192.168.1.38","192.168.1.10","TCP","80","1137"],["3:24:20 PM","192.168.1.25","192.168.1.10","TCP","80","819"]];
+let values=Array.from({length:60},()=>8+Math.floor(Math.random()*25));
+function draw(){let s=$("chart"),m=Math.max(...values);s.replaceChildren();values.forEach((v,i)=>{let r=document.createElementNS("http://www.w3.org/2000/svg","rect");r.setAttribute("x",i*10);r.setAttribute("width",7);r.setAttribute("y",145-v/m*130);r.setAttribute("height",v/m*130);r.setAttribute("fill","#39c5f5");s.appendChild(r)});$("peak").textContent="Peak: "+m+" packets/s"}
+function table(id,rows){let b=$(id);b.replaceChildren();rows.forEach(row=>{let tr=b.insertRow();row.forEach((v,i)=>{let td=tr.insertCell();td.textContent=v;if(i===1&&v==="high")td.className="high"})})}
+function render(){let f=$("filter").value.trim();$("packets").textContent=packets.toLocaleString();$("alertCount").textContent=alerts.length;$("highCount").textContent=alerts.filter(a=>a.severity==="high").length;table("alerts",alerts.map(a=>[a.time,a.severity,a.type,a.src,a.dst,a.detail]));table("traffic",traffic.filter(r=>!f||r[1]===f||r[2]===f));draw()}
+$("filter").addEventListener("input",render);
+$("attack").addEventListener("click",()=>{let scan=Math.random()>.5,a={time:clock(),severity:"high",type:scan?"Port scan":"Brute force",src:scan?"203.0.113.77":"198.51.100.88",dst:"192.168.1.10",detail:scan?"15 different TCP ports probed within 10s":"8 SSH connection attempts within 60s"};alerts.unshift(a);packets+=25;traffic.unshift([clock(),a.src,a.dst,"TCP",scan?"443":"22","60"]);render()});
+$("export").addEventListener("click",e=>{e.preventDefault();let csv=[["Time","Severity","Type","Source","Target","Details"],...alerts.map(a=>[a.time,a.severity,a.type,a.src,a.dst,a.detail])].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\\n"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download="netguard-alerts.csv";a.click();URL.revokeObjectURL(u)});
+render();setInterval(()=>{values.push(5+Math.floor(Math.random()*30));values.shift();packets+=Math.floor(Math.random()*4);render()},3000);
+</script></body></html>
